@@ -1,0 +1,88 @@
+general_settings:
+  master_key: ${LITELLM_MASTER_KEY}
+  database_url: ${DATABASE_URL}
+litellm_settings:
+  enable_anthropic_prompt_caching: true
+  callbacks: custom_prompt.proxy_handler_instance
+  openai_system_messages_first: true
+
+model_list:
+- litellm_params:
+    api_key: ${CLAUDEAPI}
+    model: anthropic/claude-haiku-5-5
+  model_name: claude-haiku-5-5
+- litellm_params:
+    api_key: ${CLAUDEAPI}
+    model: anthropic/claude-sonnet-5-5
+  model_name: claude-sonnet-5-5
+- litellm_params:
+    api_key: ${CLAUDEAPI}
+    model: anthropic/claude-fable-5-1
+  model_name: claude-fable-5-1
+- litellm_params:
+    api_key: ${CLAUDEAPI}
+    model: anthropic/claude-opus-5-5
+  model_name: claude-opus-5-5
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-6-luna
+  model_name: gpt-6-luna
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-6.2-astra
+  model_name: gpt-6.2-astra
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-6.2-sol
+  model_name: gpt-6.2-sol
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-6.1-terra
+  model_name: gpt-6.1-terra
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-5.4-nano
+  model_name: gpt-5.4-nano
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-5.4-mini
+  model_name: gpt-5.4-mini
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-5.5
+  model_name: gpt-5.5
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-5.5-pro
+  model_name: gpt-5.5-pro
+
+- litellm_params:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-4o-transcribe
+  model_name: gpt-4o-transcribe
+
+- litellm_params:
+    complexity_router_config:
+      complexity_router_default_model: claude-haiku
+      tiers:
+        COMPLEX: claude-fable
+        MEDIUM: claude-sonnet
+        REASONING: claude-opus
+        SIMPLE: claude-haiku
+    model: auto_router/complexity_router
+  model_name: smart-router
+
+- model_name: smart-router-gpt
+  litellm_params:
+    model: auto_router/complexity_router
+    complexity_router_config:
+      complexity_router_default_model: gpt-5.4-nano
+      tiers:
+        SIMPLE: gpt-5.4-nano
+        MEDIUM: gpt-5.4-mini
+        COMPLEX: gpt-5.5
+        REASONING: gpt-5.5-pro
+router_settings:
+  redis_host: redis
+  redis_port: 6379
+  redis_password: os.environ/REDIS_PASSWORD
