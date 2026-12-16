@@ -13,6 +13,9 @@ services:
       - UI_USERNAME=${UI_USERNAME}
       - UI_PASSWORD=${UI_PASSWORD}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - DATABASE_URL=${DATABASE_URL}
+      - CLAUDEAPI=${CLAUDEAPI}
+      - OPENAI=${OPENAI_API}
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     restart: unless-stopped
   redis:
