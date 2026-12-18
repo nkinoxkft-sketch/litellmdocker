@@ -62,6 +62,12 @@ model_list:
   model_name: gpt-4o-transcribe
 
 - litellm_params:
+    api_key: os.environ/OPENAI
+    model: gpt-image-2
+  model_name: gpt-image-2
+
+
+- litellm_params:
     complexity_router_config:
       complexity_router_default_model: claude-haiku
       tiers:
