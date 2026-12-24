@@ -9,7 +9,7 @@ import random
 
 logger = logging.getLogger("budget_fallback")
 
-FALLBACK_CLAUDE_MODEL = "claude-haiku"
+FALLBACK_CLAUDE_MODEL = "claude-haiku-5-5"
 FALLBACK_GPT_MODEL = "gpt-5.4-nano"  # Állítsd be a LiteLLM config.yaml-ban szereplő pontos GPT nano névre
 EXTRA_FALLBACK_BUDGET = 2.0
 STATE_CACHE_TTL = 20
