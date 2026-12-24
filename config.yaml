@@ -1,5 +1,5 @@
 general_settings:
-  master_key: os.environ/master_key
+  master_key: os.environ/LITELLM_MASTER_KEY
   database_url: os.environ/DATABASE_URL
 litellm_settings:
   enable_anthropic_prompt_caching: true
@@ -7,65 +7,90 @@ litellm_settings:
   openai_system_messages_first: true
 
 model_list:
-- litellm_params:
+- model_name: claude-haiku-5-5
+  litellm_params:
     api_key: os.environ/CLAUDEAPI
     model: anthropic/claude-haiku-5-5
-  model_name: claude-haiku-5-5
-- litellm_params:
+  model_info:
+    description: "Fast, low-cost Claude model for short responses and routing."
+- model_name: claude-sonnet-5-6
+  litellm_params:
     api_key: os.environ/CLAUDEAPI
-    model: anthropic/claude-sonnet-5-5
-  model_name: claude-sonnet-5-5
-- litellm_params:
+    model: anthropic/claude-sonnet-5-6
+  model_info:
+    description: "Balanced Claude model for everyday coding, analysis, and multi-step tasks."
+- model_name: claude-fable-5-1
+  litellm_params:
     api_key: os.environ/CLAUDEAPI
     model: anthropic/claude-fable-5-1
-  model_name: claude-fable-5-1
-- litellm_params:
+  model_info:
+    description: "Creative Claude model tailored for narrative writing, tone, and ideation."
+- model_name: claude-opus-5-6
+  litellm_params:
     api_key: os.environ/CLAUDEAPI
-    model: anthropic/claude-opus-5-5
-  model_name: claude-opus-5-5
-- litellm_params:
+    model: anthropic/claude-opus-5-6
+  model_info:
+    description: "Flagship Claude model for complex reasoning, architecture, and deep synthesis."
+- model_name: gpt-6-luna
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-6-luna
-  model_name: gpt-6-luna
-- litellm_params:
+  model_info:
+    description: "Fast GPT-6 tier model for responsive chat, drafting, and lightweight workflows."
+- model_name: gpt-6.2-astra
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-6.2-astra
-  model_name: gpt-6.2-astra
-- litellm_params:
+  model_info:
+    description: "High-capability GPT-6.2 model for demanding reasoning, coding, and tool use."
+- model_name: gpt-6.2-sol
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-6.2-sol
-  model_name: gpt-6.2-sol
-- litellm_params:
+  model_info:
+    description: "Balanced GPT-6.2 workhorse for general-purpose assistants and structured outputs."
+- model_name: gpt-6.1-terra
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-6.1-terra
-  model_name: gpt-6.1-terra
-- litellm_params:
+  model_info:
+    description: "Reliable GPT-6.1 model for grounded Q&A, extraction, and everyday tasks."
+- model_name: gpt-5.4-nano
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-5.4-nano
-  model_name: gpt-5.4-nano
-- litellm_params:
+  model_info:
+    description: "Ultra-fast, minimal-cost model for classification, tags, and simple prompts."
+- model_name: gpt-5.4-mini
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-5.4-mini
-  model_name: gpt-5.4-mini
-- litellm_params:
+  model_info:
+    description: "Compact, cost-efficient model for high-throughput chat and summarization."
+- model_name: gpt-5.5
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-5.5
-  model_name: gpt-5.5
-- litellm_params:
+  model_info:
+    description: "General-purpose GPT-5.5 model for balanced speed, accuracy, and instruction following."
+- model_name: gpt-5.5-pro
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-5.5-pro
-  model_name: gpt-5.5-pro
-
-- litellm_params:
+  model_info:
+    description: "Extended-compute GPT-5.5 variant for harder logic, math, and verification."
+- model_name: gpt-4o-transcribe
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-4o-transcribe
-  model_name: gpt-4o-transcribe
-
-- litellm_params:
+  model_info:
+    description: "Speech-to-text transcription model for converting audio into accurate text."
+- model_name: gpt-image-2
+  litellm_params:
     api_key: os.environ/OPENAI
     model: gpt-image-2
-  model_name: gpt-image-2
-
+  model_info:
+    description: "Image generation and editing model for creating visuals from prompts."
 
 - litellm_params:
     complexity_router_config:
